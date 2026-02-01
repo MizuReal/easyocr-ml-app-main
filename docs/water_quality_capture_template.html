@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Water Quality Capture Template</title>
+    <style>
+      :root {
+        --page-width: 1080px;
+        --page-padding: 40px;
+        --grid-gap: 24px;
+        --box-height: 168px;
+        --border-color: #1f4c5e;
+        --accent: #0a748c;
+        --muted: #557a88;
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #e4edf0;
+        padding: 32px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .sheet {
+        position: relative;
+        width: var(--page-width);
+        min-height: 1240px;
+        background: #fff;
+        border: 3px solid var(--border-color);
+        border-radius: 18px;
+        padding: var(--page-padding);
+        box-shadow: 0 24px 60px rgba(18, 54, 66, 0.2);
+      }
+
+      .fiducial {
+        position: absolute;
+        width: 32px;
+        height: 32px;
+        border: 6px solid var(--border-color);
+        border-radius: 4px;
+      }
+
+      .fiducial.tl { top: 18px; left: 18px; }
+      .fiducial.tr { top: 18px; right: 18px; }
+      .fiducial.bl { bottom: 18px; left: 18px; }
+      .fiducial.br { bottom: 18px; right: 18px; }
+
+      header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 32px;
+        color: var(--border-color);
+        letter-spacing: 1px;
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .meta-cell {
+        min-width: 140px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid #bdd3dc;
+      }
+
+      .instructions {
+        background: #f3fafc;
+        border: 2px dashed #79aebb;
+        border-radius: 14px;
+        padding: 16px 24px;
+        color: #20424f;
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 28px;
+      }
+
+      .parameters {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--grid-gap);
+      }
+
+      .param-box {
+        border: 3px solid #c9dce3;
+        border-radius: 22px;
+        padding: 20px 24px 14px;
+        min-height: var(--box-height);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        position: relative;
+        background: #fdfefe;
+      }
+
+      .param-label {
+        font-size: 16px;
+        font-weight: 600;
+        color: #16333e;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .param-unit {
+        font-size: 13px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 16px;
+      }
+
+      .write-area {
+        flex: 1;
+        border: 2px solid #97bcc8;
+        border-radius: 12px;
+        position: relative;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .write-area::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 44px,
+          rgba(12, 90, 110, 0.16) 44px,
+          rgba(12, 90, 110, 0.16) 46px
+        );
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .sample-value {
+        position: relative;
+        font-family: "Courier New", "Franklin Gothic Medium", sans-serif;
+        font-size: 48px;
+        letter-spacing: 4px;
+        color: #0a1d25;
+        font-weight: 600;
+      }
+
+      .note {
+        margin-top: 32px;
+        font-size: 14px;
+        color: #3b5a66;
+        text-align: center;
+      }
+
+      @media print {
+        body { background: #fff; padding: 0; }
+        .sheet { box-shadow: none; margin: 0 auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="sheet">
+      <span class="fiducial tl" aria-hidden="true"></span>
+      <span class="fiducial tr" aria-hidden="true"></span>
+      <span class="fiducial bl" aria-hidden="true"></span>
+      <span class="fiducial br" aria-hidden="true"></span>
+
+      <header>
+        <h1>Water Quality Capture Sheet</h1>
+        <div class="meta-row">
+          <div class="meta-cell">Sample ID</div>
+          <div class="meta-cell">Location</div>
+          <div class="meta-cell">Date</div>
+        </div>
+      </header>
+
+      <section class="instructions">
+        <strong>Instructions:</strong>
+        Use black ink, write only inside the boxed areas, and print one value per box. Keep handwriting tall enough to touch the guide lines. Hold the phone directly above the sheet; make sure the four fiducial squares are inside the frame so the app can deskew automatically.
+      </section>
+
+      <section class="parameters">
+        <article class="param-box">
+          <div class="param-label">pH</div>
+          <div class="param-unit">Unitless</div>
+          <div class="write-area"><span class="sample-value">7.12</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Dissolved Oxygen</div>
+          <div class="param-unit">mg/L</div>
+          <div class="write-area"><span class="sample-value">8.6</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Electrical Conductivity</div>
+          <div class="param-unit">uS/cm</div>
+          <div class="write-area"><span class="sample-value">420</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Turbidity</div>
+          <div class="param-unit">NTU</div>
+          <div class="write-area"><span class="sample-value">1.8</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Temperature</div>
+          <div class="param-unit">deg C</div>
+          <div class="write-area"><span class="sample-value">21.4</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Total Dissolved Solids</div>
+          <div class="param-unit">mg/L</div>
+          <div class="write-area"><span class="sample-value">285</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Nitrate</div>
+          <div class="param-unit">mg/L NO3-N</div>
+          <div class="write-area"><span class="sample-value">3.2</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Phosphate</div>
+          <div class="param-unit">mg/L PO4</div>
+          <div class="write-area"><span class="sample-value">0.08</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Total Hardness</div>
+          <div class="param-unit">mg/L</div>
+          <div class="write-area"><span class="sample-value">140</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-label">Residual Chlorine</div>
+          <div class="param-unit">mg/L</div>
+          <div class="write-area"><span class="sample-value">0.4</span></div>
+        </article>
+      </section>
+
+      <p class="note">Use a flat, matte surface; avoid shadows across the boxes before capturing the image.</p>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+easyocr
+torch
+torchvision
+torchaudio
+opencv-python-headless
+opencv-python
+Pillow

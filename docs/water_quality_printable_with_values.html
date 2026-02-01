@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Water Quality Capture Template - With Sample Values</title>
+    <style>
+      :root {
+        --page-width: 1080px;
+        --page-height: 1240px;
+        --page-padding: 40px;
+        --grid-gap: 20px;
+        --box-height: 160px;
+        --fiducial-size: 48px;
+        --fiducial-inner: 24px;
+        --primary-color: #1a3a4a;
+        --border-color: #2d5a6e;
+        --write-border: #4a8fa8;
+        --write-bg: #ffffff;
+        --label-color: #0d2530;
+        --unit-color: #5a7a8a;
+        --guide-color: rgba(74, 143, 168, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        margin: 0;
+        background: #fff;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      .sheet {
+        position: relative;
+        width: var(--page-width);
+        height: var(--page-height);
+        background: #fff;
+        border: 4px solid var(--border-color);
+        border-radius: 12px;
+        padding: var(--page-padding);
+      }
+
+      /* FIDUCIAL MARKERS - Using border for guaranteed printing */
+      .fiducial {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        background: #000000 !important;
+        border-radius: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .fiducial.tl { top: 12px; left: 12px; }
+      .fiducial.tr { top: 12px; right: 12px; }
+      .fiducial.bl { bottom: 12px; left: 12px; }
+      .fiducial.br { bottom: 12px; right: 12px; }
+
+      header {
+        text-align: center;
+        margin-bottom: 20px;
+        padding-top: 20px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        color: var(--primary-color);
+        letter-spacing: 0.5px;
+        font-weight: 700;
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-top: 12px;
+      }
+
+      .meta-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .meta-label {
+        font-size: 11px;
+        color: var(--unit-color);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+      }
+
+      .meta-input {
+        width: 140px;
+        height: 28px;
+        border: 2px solid var(--write-border);
+        border-radius: 6px;
+        background: var(--write-bg);
+      }
+
+      .instructions {
+        background: #f0f8fa !important;
+        border: 2px solid #b8d4de;
+        border-radius: 10px;
+        padding: 12px 20px;
+        color: #1d3d4d;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .instructions strong {
+        color: var(--primary-color);
+      }
+
+      .parameters {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--grid-gap);
+      }
+
+      .param-box {
+        border: 3px solid var(--write-border);
+        border-radius: 16px;
+        padding: 14px 18px 12px;
+        min-height: var(--box-height);
+        display: flex;
+        flex-direction: column;
+        background: #fafefe !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .param-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 10px;
+      }
+
+      .param-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--label-color);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+
+      .param-unit {
+        font-size: 12px;
+        color: var(--unit-color);
+        font-weight: 500;
+      }
+
+      .write-area {
+        flex: 1;
+        border: 3px solid var(--primary-color);
+        border-radius: 10px;
+        background: var(--write-bg);
+        position: relative;
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Character positioning guides */
+      .write-area::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        background-image: 
+          repeating-linear-gradient(
+            to right,
+            var(--guide-color) 0,
+            var(--guide-color) 1px,
+            transparent 1px,
+            transparent 48px
+          );
+        opacity: 0.6;
+        pointer-events: none;
+        border-radius: 6px;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Baseline guide */
+      .write-area::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 16px;
+        height: 2px;
+        background: var(--guide-color);
+        border-radius: 1px;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Sample values - VISIBLE for this version */
+      .sample-value {
+        position: relative;
+        z-index: 1;
+        font-family: "Courier New", "SF Mono", monospace;
+        font-size: 40px;
+        letter-spacing: 8px;
+        color: #0a1d25;
+        font-weight: 600;
+      }
+
+      .note {
+        margin-top: 16px;
+        font-size: 12px;
+        color: #4a6a7a;
+        text-align: center;
+        line-height: 1.4;
+      }
+
+      .note strong {
+        color: var(--primary-color);
+      }
+
+      @media print {
+        body { 
+          background: #fff; 
+          padding: 0; 
+          margin: 0;
+        }
+        .sheet { 
+          box-shadow: none; 
+          margin: 0 auto; 
+          border: 2px solid #333; 
+        }
+        /* KEEP sample values visible when printing */
+        .sample-value { 
+          display: block !important;
+          color: #0a1d25 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="sheet">
+      <!-- SOLID FIDUCIAL MARKERS -->
+      <span class="fiducial tl" aria-hidden="true"></span>
+      <span class="fiducial tr" aria-hidden="true"></span>
+      <span class="fiducial bl" aria-hidden="true"></span>
+      <span class="fiducial br" aria-hidden="true"></span>
+
+      <header>
+        <h1>Water Quality Data Sheet</h1>
+        <div class="meta-row">
+          <div class="meta-cell">
+            <span class="meta-label">Sample ID</span>
+            <div class="meta-input"></div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Location</span>
+            <div class="meta-input"></div>
+          </div>
+          <div class="meta-cell">
+            <span class="meta-label">Date</span>
+            <div class="meta-input"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="instructions">
+        <strong>Instructions:</strong>
+        Write clearly with black ink. Place ONE digit per column guide. Keep numbers large and touch the baseline. 
+        Position the phone directly above the sheet with all <strong>four corner squares</strong> visible.
+      </section>
+
+      <section class="parameters">
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">pH</span>
+            <span class="param-unit">(0-14)</span>
+          </div>
+          <div class="write-area"><span class="sample-value">7.12</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Dissolved Oxygen</span>
+            <span class="param-unit">mg/L</span>
+          </div>
+          <div class="write-area"><span class="sample-value">8.6</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Conductivity</span>
+            <span class="param-unit">μS/cm</span>
+          </div>
+          <div class="write-area"><span class="sample-value">420</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Turbidity</span>
+            <span class="param-unit">NTU</span>
+          </div>
+          <div class="write-area"><span class="sample-value">1.8</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Temperature</span>
+            <span class="param-unit">°C</span>
+          </div>
+          <div class="write-area"><span class="sample-value">21.4</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">TDS</span>
+            <span class="param-unit">mg/L</span>
+          </div>
+          <div class="write-area"><span class="sample-value">285</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Nitrate</span>
+            <span class="param-unit">mg/L NO₃-N</span>
+          </div>
+          <div class="write-area"><span class="sample-value">3.2</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Phosphate</span>
+            <span class="param-unit">mg/L PO₄</span>
+          </div>
+          <div class="write-area"><span class="sample-value">0.08</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Total Hardness</span>
+            <span class="param-unit">mg/L CaCO₃</span>
+          </div>
+          <div class="write-area"><span class="sample-value">140</span></div>
+        </article>
+
+        <article class="param-box">
+          <div class="param-header">
+            <span class="param-label">Chlorine</span>
+            <span class="param-unit">mg/L</span>
+          </div>
+          <div class="write-area"><span class="sample-value">0.4</span></div>
+        </article>
+      </section>
+
+      <p class="note">
+        <strong>Tips:</strong> Use a flat surface with even lighting. 
+        Avoid shadows and glare. The app will auto-capture when all four corner markers are detected.
+      </p>
+    </section>
+  </body>
+</html>
